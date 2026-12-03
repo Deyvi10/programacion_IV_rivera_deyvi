@@ -1,18 +1,5 @@
-import {
-  useState,
-  useCallback,
-  memo,
-} from 'react';
-
-
-import {
-  View,
-  Text,
-  Button,
-  FlatList,
-  StyleSheet,
-} from 'react-native';
-
+import { memo, useCallback, useState } from 'react';
+import { Button, FlatList, StyleSheet, Text, View } from 'react-native';
 
 interface Producto {
   id: number;
@@ -20,45 +7,33 @@ interface Producto {
   precio: number;
 }
 
-
 interface ProductoItemProps {
   producto: Producto;
   onEliminar: (id: number) => void;
 }
 
-
 // Componente memorizado
-const ProductoItem = memo(
-  ({ producto, onEliminar }: ProductoItemProps) => {
-    console.log('Renderizando:', producto.nombre);
+const ProductoItem = memo(({ producto, onEliminar }: ProductoItemProps) => {
+  console.log('Renderizando:', producto.nombre);
 
+  return (
+    <View style={styles.producto}>
+      <Text>
+        {producto.nombre} - ${producto.precio}
+      </Text>
 
-    return (
-      <View style={styles.producto}>
-        <Text>
-          {producto.nombre} - ${producto.precio}
-        </Text>
+      <Button title="Eliminar" onPress={() => onEliminar(producto.id)} />
+    </View>
+  );
+});
 
-
-        <Button
-          title="Eliminar"
-          onPress={() => onEliminar(producto.id)}
-        />
-      </View>
-    );
-  }
-);
-
-
-export function Paso7() {
+export default function Paso7() {
   const [productos, setProductos] = useState<Producto[]>([
     { id: 1, nombre: 'Teclado', precio: 25 },
     { id: 2, nombre: 'Mouse', precio: 15 },
   ]);
 
-
   const [contador, setContador] = useState(0);
-
 
   // Función memorizada para eliminar productos
   const eliminarProducto = useCallback((id: number) => {
@@ -66,7 +41,6 @@ export function Paso7() {
       actuales.filter((producto) => producto.id !== id)
     );
   }, []);
-
 
   // Función memorizada para agregar productos
   const agregarProducto = useCallback(() => {
@@ -80,43 +54,29 @@ export function Paso7() {
     ]);
   }, []);
 
-
   return (
     <View style={styles.container}>
-      <Text style={styles.titulo}>
-        Tienda de tecnología
-      </Text>
-
+      <Text style={styles.titulo}>Tienda de tecnología</Text>
 
       <Text>Contador: {contador}</Text>
-
 
       <Button
         title="Incrementar contador"
         onPress={() => setContador((c) => c + 1)}
       />
 
-
-      <Button
-        title="Agregar monitor"
-        onPress={agregarProducto}
-      />
-
+      <Button title="Agregar monitor" onPress={agregarProducto} />
 
       <FlatList
         data={productos}
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => (
-          <ProductoItem
-            producto={item}
-            onEliminar={eliminarProducto}
-          />
+          <ProductoItem producto={item} onEliminar={eliminarProducto} />
         )}
       />
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: {

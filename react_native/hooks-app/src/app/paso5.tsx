@@ -1,62 +1,37 @@
-import {
-  View,
-  Text,
-  Button,
-  StyleSheet,
-} from 'react-native';
+import { Button, StyleSheet, Text, View } from 'react-native';
+import { UsuarioProvider, useUsuario } from '../context/UsuarioContext';
 
-
-import {
-  UsuarioProvider,
-  useUsuario,
-} from '../context/UsuarioContext';
-
-
-// Componente que consume el contexto
 function Perfil() {
-  const { usuario, setUsuario } = useUsuario();
-  const { cargo, setCargo } = useUsuario();
-
+  const { usuario, setUsuario, cargo, setCargo } = useUsuario();
 
   return (
     <View style={styles.container}>
-      <Text style={styles.texto}>
-        Hola, {usuario}
-      </Text>
+      <Text style={styles.texto}>Hola, {usuario}</Text>
+      <Text style={styles.subtexto}>Cargo: {cargo}</Text>
 
-
-      <Button
-        title="Cambiar usuario"
-        onPress={() =>
-          setUsuario('Homero Simpson')
-        }
-      />
-
-      <Text style={styles.texto}>
-        Cargo, {cargo}
-      </Text>
-
-
-      <Button
-        title="Cambiar Cargo"
-        onPress={() =>
-          setCargo('Obrero de Fabrica')
-        }
-      />
+      <View style={styles.boton}>
+        <Button
+          title="Cambiar usuario"
+          onPress={() => setUsuario('Homero Simpson')}
+        />
+      </View>
+      <View style={styles.boton}>
+        <Button
+          title="Cambiar cargo"
+          onPress={() => setCargo('Líder Técnico')}
+        />
+      </View>
     </View>
   );
 }
 
-
-// Componente principal
-export function Paso5() {
+export default function Paso5() {
   return (
     <UsuarioProvider>
       <Perfil />
     </UsuarioProvider>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: {
@@ -67,6 +42,15 @@ const styles = StyleSheet.create({
   },
   texto: {
     fontSize: 24,
+    marginBottom: 8,
+  },
+  subtexto: {
+    fontSize: 18,
+    color: '#666',
     marginBottom: 20,
+  },
+  boton: {
+    marginVertical: 6,
+    width: 200,
   },
 });

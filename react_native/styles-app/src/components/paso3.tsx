@@ -30,7 +30,7 @@ export function Paso3() {
   const { width } = useWindowDimensions()
 
   // Grid responsivo: 2 columnas en teléfono (< 600dp), 4 en tablet (≥ 600dp)
-  const columnas = width >= 400 ? 4 : 2
+  const columnas = width >= 600 ? 4 : 2
   const GAP = 12
   const anchoTarjeta = (width - 32 - GAP * (columnas - 1)) / columnas
 

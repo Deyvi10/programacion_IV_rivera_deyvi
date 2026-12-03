@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
 import {
-  View,
-  Text,
-  Button,
-  StyleSheet,
+    Button,
+    StyleSheet,
+    Text,
+    View,
 } from 'react-native';
-
 
 interface Producto {
   nombre: string;
@@ -13,22 +12,18 @@ interface Producto {
   cantidad: number;
 }
 
-
-export function Paso6() {
+export default function Paso6() {
   const [productos, setProductos] = useState<Producto[]>([
     { nombre: 'Teclado', precio: 25, cantidad: 2 },
     { nombre: 'Mouse', precio: 15, cantidad: 3 },
     { nombre: 'Monitor', precio: 200, cantidad: 1 },
   ]);
 
-
   const [contador, setContador] = useState<number>(0);
-
 
   // Memoriza el cálculo del total
   const total = useMemo(() => {
     console.log('Calculando total...');
-
 
     return productos.reduce(
       (acumulado, producto) =>
@@ -37,7 +32,6 @@ export function Paso6() {
     );
   }, [productos]);
 
-
   function agregarProducto() {
     setProductos((actuales) => [
       ...actuales,
@@ -45,30 +39,24 @@ export function Paso6() {
     ]);
   }
 
-
   return (
     <View style={styles.container}>
       <Text style={styles.titulo}>
         Tienda de tecnología
       </Text>
 
-
       <Text>Productos: {productos.length}</Text>
-
 
       <Text style={styles.total}>
         Total: ${total.toFixed(2)}
       </Text>
-
 
       <Button
         title="Incrementar contador"
         onPress={() => setContador((c) => c + 1)}
       />
 
-
       <Text>Contador: {contador}</Text>
-
 
       <Button
         title="Agregar audífonos"
@@ -77,7 +65,6 @@ export function Paso6() {
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: {

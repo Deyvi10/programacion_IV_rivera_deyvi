@@ -7,7 +7,7 @@ export function Paso6() {
 
   return (
     // SafeAreaView aplica padding automático en todos los lados seguros
-    <View style={{ flex: 1, backgroundColor: '#0d1117' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#0d1117' }}>
 
       {/* Barra de cabecera pegada al área segura superior */}
       <View style={estilosPaso6.appBar}>
@@ -20,7 +20,7 @@ export function Paso6() {
         style={{ flex: 1 }}
         contentContainerStyle={{ padding: 16, gap: 10 }}
       >
-        {['prod-web-01', 'prod-web-02', 'prod-db-01', 'stg-01', 'dev-01','prod-web-01', 'prod-web-02', 'prod-db-01', 'stg-01', 'dev-01','prod-web-01', 'prod-web-02', 'prod-db-01', 'stg-01', 'dev-01','prod-web-01', 'prod-web-02', 'prod-db-01', 'stg-01', 'dev-01'].map((nombre) => (
+        {['prod-web-01', 'prod-web-02', 'prod-db-01', 'stg-01', 'dev-01'].map((nombre) => (
           <View key={nombre} style={estilosPaso6.fila}>
             <View style={estilosPaso6.punto} />
             <Text style={estilosPaso6.nombreServidor}>{nombre}</Text>
@@ -38,13 +38,13 @@ export function Paso6() {
       </ScrollView>
 
       {/* Barra inferior flotante — respeta el inset inferior manualmente */}
-      <View style={[estilosPaso6.barraInferior, {}]}>
+      <View style={[estilosPaso6.barraInferior, { paddingBottom: insets.bottom + 8 }]}>
         <Text style={estilosPaso6.barraInferiorTexto}>
           Última actualización: hace 30 segundos
         </Text>
       </View>
 
-    </View>
+    </SafeAreaView>
   )
 }
 
