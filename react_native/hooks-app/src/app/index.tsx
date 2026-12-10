@@ -1,18 +1,19 @@
 // app/index.tsx
-import { View, Text } from 'react-native'
-import { Paso1 } from './paso1'
-import { Paso2 } from './paso2'
-import { Paso3 } from './paso3'
-import { Paso3Suma } from './paso3Suma'
-import { Paso4 } from './paso4'
-import { Paso1mp } from './paso1_mp'
-import { Paso2mp } from './paso2_mp'
-import { Paso4mp } from './paso4_mp'
-import { Paso3mp } from './paso3_mp'
-import { Paso5 } from './paso5'
-import { Paso6 } from './paso6'
-import { Paso7 } from './paso7'
+import { Text, View } from 'react-native'
+import Paso1 from './paso1'
+import Paso1mp from './paso1_mp'
+import Paso2 from './paso2'
+import Paso2mp from './paso2_mp'
+import Paso3 from './paso3'
+import Paso3mp from './paso3_mp'
+import Paso3Suma from './paso3Suma'
+import Paso4 from './paso4'
+import Paso4mp from './paso4_mp'
+import Paso6 from './paso6'
+import Paso7 from './paso7'
+import Paso5 from './paso5'
 import { Paso8 } from './paso8'
+
 
 // ┌──────────────────────────────────────────────────────────────────┐
 // │  Cambia este número y guarda (Ctrl+S) para navegar entre pasos. │
@@ -23,35 +24,34 @@ import { Paso8 } from './paso8'
 // │  5  Paso 5  Custom hook — useConexionSimulada                    │
 // │  6  Paso 6  Ejemplo combinado — pantalla de estado del servidor  │
 // └──────────────────────────────────────────────────────────────────┘
-const PASO = 13
-
+const PASO = 8
 export default function Index() {
   switch (PASO) {
     case 1:
       return <Paso1 />
+    case 1.1:
+      return <Paso1mp />
     case 2:
       return <Paso2 />
+    case 2.1:
+      return <Paso2mp />
     case 3:
       return <Paso3 />
-    case 4:
-      return <Paso3Suma />
-    case 5:
-      return <Paso4 />
-    case 6:
-      return <Paso1mp />
-    case 7:
-      return <Paso2mp />
-    case 8:
+    case 3.1:
+      return <Paso3Suma /> 
+    case 3.2:
       return <Paso3mp />
-    case 9:
+    case 4:
+      return <Paso4 />
+    case 4.1:
       return <Paso4mp />
-    case 10:
+    case 5:
       return <Paso5 />
-    case 11:
+    case 6:
       return <Paso6 />
-    case 12:
+    case 7:
       return <Paso7 />
-    case 13:
+    case 8:
       return <Paso8 />
     default:
       return (
@@ -61,4 +61,6 @@ export default function Index() {
       )
   }
 }
+
+
 

@@ -12,7 +12,7 @@ export function Paso2() {
       <View style={estilosPaso2.fila}>
         {([32, 48, 64, 80] as const).map((dp) => (
           <View key={dp} style={[estilosPaso2.cuadrado, { width: dp, height: dp }]}>
-            <Text style={estilosPaso2.etiqueta}>{dp }</Text>
+            <Text style={estilosPaso2.etiqueta}>{dp}</Text>
           </View>
         ))}
       </View>
@@ -20,7 +20,7 @@ export function Paso2() {
       {/* ── % en width ──────────────────────────────────────────── */}
       <Text style={estilosPaso2.seccion}>width en '%' — relativo al padre</Text>
       {(['100%', '75%', '50%', '25%'] as const).map((pct) => (
-        <View key={pct} style={[estilosPaso2.barra, { width: pct , marginTop: '10%'}]}>
+        <View key={pct} style={[estilosPaso2.barra, { width: pct }]}>
           <Text style={estilosPaso2.etiqueta}>{pct}</Text>
         </View>
       ))}
@@ -59,6 +59,7 @@ const estilosPaso2 = StyleSheet.create({
     height: 32,
     backgroundColor: '#1565c0',
     borderRadius: 6,
+    marginTop: '10%',
     justifyContent: 'center',
     paddingHorizontal: 8,
   },
@@ -74,6 +75,7 @@ const estilosPaso2 = StyleSheet.create({
     backgroundColor: '#fef3c7',
     borderRadius: 8,
     padding: 12,
+    fontSize: '14%',
     marginTop: 8,
     borderLeftWidth: 3,
     borderLeftColor: '#f59e0b',

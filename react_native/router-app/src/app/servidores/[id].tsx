@@ -1,9 +1,6 @@
 // app/servidores/[id].tsx
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
-import { Stack, useLocalSearchParams, router } from 'expo-router'
-import { Pressable } from 'react-native'
-
-// Dentro del componente DetalleServidor, antes del </ScrollView>:
+import { router, Stack, useLocalSearchParams } from 'expo-router'
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 
 interface DetalleServidor {
   nombre:    string
@@ -131,8 +128,6 @@ export default function DetalleServidor() {
         </Pressable>
       </View>
     </ScrollView>
-
-
   )
 }
 
@@ -172,7 +167,6 @@ const styles = StyleSheet.create({
   fila:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   etiqueta: { fontSize: 13, color: '#546e7a', fontWeight: '500' },
   valor:    { fontSize: 13, color: '#1a1a1a', fontFamily: 'monospace', flexShrink: 1, textAlign: 'right' },
-  // Agrega al StyleSheet de [id].tsx:
   botonera: {
     gap: 10,
     marginTop: 8,
