@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+    id("com.google.gms.google-services")   // ← aplica el plugin aquí
 }
 
 android {
@@ -64,9 +65,15 @@ dependencies {
     implementation("androidx.camera:camera-video:$cameraxVersion")
 
     // Media3 / ExoPlayer para reproducción de video
-    val media3Version = "1.5.1"
+    // 1.6.1 — media3-ui-compose (PlayerSurface) no existe en 1.5.x
+    val media3Version = "1.6.1"
     implementation("androidx.media3:media3-exoplayer:$media3Version")
     implementation("androidx.media3:media3-ui:$media3Version")
+    implementation("androidx.media3:media3-exoplayer-hls:$media3Version")   // streaming HLS
+    implementation("androidx.media3:media3-exoplayer-dash:$media3Version")  // streaming DASH
+    implementation("androidx.media3:media3-session:$media3Version")         // MediaSession
+    implementation("androidx.media3:media3-ui-compose:$media3Version")      // controles Compose
+    implementation("androidx.media3:media3-datasource-okhttp:$media3Version") // red con OkHttp
 
     // Coil para mostrar imágenes
     implementation("io.coil-kt:coil-compose:2.7.0")
@@ -85,4 +92,15 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.7.7")
     // DataStore
     implementation("androidx.datastore:datastore-preferences:1.1.1")
+
+    // Room  ← usa 2.7.0+; versiones anteriores fallan con KSP2 ("unexpected jvm signature V")
+    val roomVersion = "2.7.0"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+    ksp("androidx.room:room-compiler:$roomVersion")           // ← usa ksp(), no kapt()
+
+    // Firebase BOM — versiones compatibles entre sí
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-messaging-ktx")
+    implementation("com.google.firebase:firebase-analytics-ktx")  // opcional
 }

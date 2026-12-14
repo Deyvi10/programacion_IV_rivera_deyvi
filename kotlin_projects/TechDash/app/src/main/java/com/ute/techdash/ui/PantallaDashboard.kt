@@ -13,9 +13,13 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ElevatedCard
@@ -50,8 +54,11 @@ fun PantallaDashboard(navController: NavController) {
         Destino("gps",      "GPS",      "Coordenadas en vivo",   Icons.Default.LocationOn),
         Destino("sensores", "Sensores", "Acelerómetro y luz",    Icons.Default.Sensors),
         Destino("hardware", "Hardware", "Dashboard unificado",   Icons.Default.Dashboard),
-        Destino("ajustes",  "Ajustes",  "Tema, nombre y fuente", Icons.Default.Settings)
-        // ← Checkpoint 2 añade "tareas" aquí
+        Destino("ajustes",  "Ajustes",  "Tema, nombre y fuente", Icons.Default.Settings),
+        Destino("tareas",   "Tareas",   "Lista de tareas con Room", Icons.Default.CheckBox),
+        Destino("notificaciones", "Notificaciones", "Simples, con botones y progreso", Icons.Default.Notifications),
+        Destino("config_fcm", "Push FCM", "Token y topics de Firebase", Icons.Default.Email),
+        Destino("streaming", "Media y Streaming", "Video y audio online", Icons.Default.PlayCircle)
     )
 
     Scaffold(

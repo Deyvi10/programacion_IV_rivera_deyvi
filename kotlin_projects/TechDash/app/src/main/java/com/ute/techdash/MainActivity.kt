@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,8 +74,21 @@ class MainActivity : ComponentActivity() {
                     composable("sensores")  { PantallaSensores() }
                     composable("dashboard") { DashboardHardware() }
                 */
-                TechDashNavGraph()
+                // TechDashNavGraph()
+                TechDashApp()
             }
         }
+    }
+}
+
+@Composable
+fun TechDashApp() {
+    val contexto       = LocalContext.current
+    val repositorioRed = remember { ConectividadRepository(contexto) }
+
+    // El banner de red envuelve toda la app
+    Column {
+        BannerConectividad(repositorioRed)
+        TechDashNavGraph()
     }
 }

@@ -33,7 +33,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.ute.techdash.ui.hardware.red.BannerConectividad
 import com.ute.techdash.ui.hardware.red.ConectividadRepository
 import com.ute.techdash.ui.hardware.red.EstadoRed
 import com.ute.techdash.ui.hardware.sensores.DatoAcelerometro
@@ -61,12 +60,9 @@ fun DashboardHardware() {
 
     Scaffold(
         topBar = {
-            Column {
-                BannerConectividad(repositorioRed)
-                TopAppBar(
-                    title = { Text("Dashboard Hardware", fontWeight = FontWeight.Bold) }
-                )
-            }
+            TopAppBar(
+                title = { Text("Dashboard Hardware", fontWeight = FontWeight.Bold) }
+            )
         }
     ) { padding ->
         LazyColumn(
